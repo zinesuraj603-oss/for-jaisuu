@@ -417,36 +417,28 @@
 
   renderChocolates();
 
-  // --- 7. Fresh Pink Bouquets (4 Photos + Comfort Wishes) ---
+  // --- 7. Fresh Pink Bouquet (1 Photo + Cycling Comfort Wishes) ---
   const bouquets = [
     {
-      src: 'assets/bouquet1.jpg',
-      caption: 'Bouquet #1 — Cozy Wishes 🌸',
-      wish: 'Wish #1: Jaldi se cramps kam ho jayein aur aaj ka din thoda easy lage, Jassu 🌸',
-    },
-    {
-      src: 'assets/bouquet2.jpg',
-      caption: 'Bouquet #2 — Soft Comfort 🌹',
-      wish: 'Wish #2: Garm chai/coffee, cozy blanket, aur bilkul zero stress aaj Jaismeen ke liye 🌹',
-    },
-    {
-      src: 'assets/bouquet3.jpg',
-      caption: 'Bouquet #3 — Sweet Energy 🌷',
-      wish: 'Wish #3: Achhi neend aur jo bhi khane ka mann kare wo mil jaye aaj 🌷',
-    },
-    {
-      src: 'assets/bouquet4.jpg',
-      caption: 'Bouquet #4 — Good Vibes ✨',
-      wish: 'Wish #4: Bas apna khayal rakhna, aur jab bhi bore ho toh text kar dena — Suraj ✨',
+      src: 'assets/bouquet.jpg',
+      caption: 'Fresh Pink Bouquet 🌸',
     },
   ];
 
+  const bouquetWishes = [
+    'Wish #1: Jaldi se cramps kam ho jayein aur aaj ka din thoda easy lage, Jassu 🌸',
+    'Wish #2: Garm chai/coffee, cozy blanket, aur bilkul zero stress aaj Jaismeen ke liye 🌹',
+    'Wish #3: Achhi neend aur jo bhi khane ka mann kare wo mil jaye aaj 🌷',
+    'Wish #4: Bas apna khayal rakhna, aur jab bhi bore ho toh text kar dena — Suraj ✨',
+  ];
+
   let activeBouquetIdx = -1;
+  let wishStep = -1;
 
   function selectBouquet(idx, clientX, clientY) {
     activeBouquetIdx = idx;
-    const item = bouquets[idx];
-    flowerWishText.textContent = item.wish;
+    wishStep = (wishStep + 1) % bouquetWishes.length;
+    flowerWishText.textContent = bouquetWishes[wishStep];
 
     const cards = bouquetGrid.querySelectorAll('.bouquet-card');
     cards.forEach((c, i) => {
@@ -472,6 +464,7 @@
 
   function renderBouquets() {
     bouquetGrid.innerHTML = '';
+    bouquetGrid.classList.toggle('single', bouquets.length === 1);
     bouquets.forEach((b, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';

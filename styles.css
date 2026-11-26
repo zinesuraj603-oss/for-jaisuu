@@ -651,11 +651,17 @@ h1, h2, h3 {
   flex: 1;
 }
 
-/* Bouquet Photo Gallery (4 Bouquets) */
+/* Bouquet Photo Gallery */
 .bouquet-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+}
+
+.bouquet-grid.single {
+  grid-template-columns: 1fr;
+  max-width: 340px;
+  margin: 0 auto;
 }
 
 .bouquet-card {
