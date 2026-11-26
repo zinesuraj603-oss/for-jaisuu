@@ -1,0 +1,12 @@
+Drop your files right into this `assets` folder!
+
+1. HER PHOTO:
+   Name your photo file:  photo.jpg   (or photo.png / photo.jpeg / photo.webp)
+   Path: assets/photo.jpg
+
+2. FLOWER BOUQUET PHOTOS:
+   bouquet1.jpg, bouquet2.jpg, bouquet3.jpg, bouquet4.jpg
+
+3. BACKGROUND SONG:
+   Name your song file:   song.mp3    (or song.ogg / song.wav)
+   Path: assets/song.mp3

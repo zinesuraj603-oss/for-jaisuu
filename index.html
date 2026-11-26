@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Jaismeen (Jassu) — Cozy Care Box</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft floating petals & sparkles layer -->
+  <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
+
+  <!-- Background audio (uses assets/song.mp3 if present, otherwise built-in gentle lullaby) -->
+  <audio id="bgAudio" loop preload="auto"></audio>
+
+  <!-- Floating Music Pill -->
+  <button id="musicPill" class="music-pill hidden" type="button" aria-label="Toggle background music">
+    <span id="musicIcon" class="music-icon">🎵</span>
+    <span id="musicLabel" class="music-label">Cozy Melody: Playing</span>
+  </button>
+
+  <!-- Step 0: Ribbon Gift Unwrap Screen -->
+  <section id="unwrapScreen" class="unwrap-screen" aria-label="Unwrap your care box">
+    <div class="unwrap-card">
+      <div class="pill-tag">Chhoti si Care Box • From Suraj 🎀</div>
+      <h1 class="unwrap-title">For Jaismeen <span>(aka Jassu)</span></h1>
+      <p class="unwrap-sub">
+        Periods ke din thode heavy lagte hain, toh ek chhota sa pink care box — chocolates, flowers aur zero stress aaj ke liye.
+      </p>
+
+      <button id="unwrapBtn" class="gift-box-btn" type="button" aria-label="Tap to unwrap your care box">
+        <svg class="gift-svg" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shadow -->
+          <ellipse cx="110" cy="192" rx="74" ry="12" fill="#E8B4C6" opacity="0.45" />
+          <!-- Box Body -->
+          <rect x="38" y="88" width="144" height="100" rx="18" fill="#FFB8D0" stroke="#DF6C98" stroke-width="4" />
+          <!-- Vertical Ribbon -->
+          <rect x="96" y="88" width="28" height="100" fill="#FF6FA5" />
+          <!-- Box Lid -->
+          <rect x="28" y="60" width="164" height="36" rx="14" fill="#FFD1E1" stroke="#DF6C98" stroke-width="4" />
+          <rect x="96" y="60" width="28" height="36" fill="#FF6FA5" />
+          <!-- Bow Loops -->
+          <path d="M110 62 C86 24, 48 34, 62 58 C72 70, 98 66, 110 62 Z" fill="#FF5E99" stroke="#D1477B" stroke-width="3.5" />
+          <path d="M110 62 C134 24, 172 34, 158 58 C148 70, 122 66, 110 62 Z" fill="#FF5E99" stroke="#D1477B" stroke-width="3.5" />
+          <!-- Bow Center Knot -->
+          <circle cx="110" cy="60" r="12" fill="#FF8BB6" stroke="#D1477B" stroke-width="3.5" />
+          <!-- Sparkles -->
+          <path d="M34 40 L37 48 L45 51 L37 54 L34 62 L31 54 L23 51 L31 48 Z" fill="#FF8BB6" />
+          <path d="M184 36 L186 42 L192 44 L186 46 L184 52 L182 46 L176 44 L182 42 Z" fill="#FF8BB6" />
+        </svg>
+        <span class="unwrap-cta">Tap to Unwrap ✨</span>
+      </button>
+
+      <p class="audio-hint">Thoda volume badha lena, soft music chalega 🎶</p>
+    </div>
+  </section>
+
+  <!-- Main Care Package Content -->
+  <main id="careContent" class="care-content hidden">
+    <!-- Hero + Polaroid Photo -->
+    <header class="hero section-card">
+      <div class="hero-text">
+        <span class="pill-tag">Period Comfort Kit • For Jaismeen 🌷</span>
+        <h1>Hey Jassu, aaj bilkul aaram se rehna.</h1>
+        <p class="lead">
+          Aaj koi kaam ya tension lene ki zaroorat nahi hai. Bas blanket mein ghus jao, apna comfort food khao,
+          aur zyada load mat lo. Ye chhoti si site bas tumhara mood thoda light karne ke liye hai.
+        </p>
+        <div class="hero-badges">
+          <span>🧸 Virtual Hugs</span>
+          <span>🍫 Zero-Calorie Chocolates</span>
+          <span>🌸 Pink Flowers</span>
+        </div>
+      </div>
+
+      <!-- Polaroid Frame for Jaismeen's Photo -->
+      <div class="polaroid-wrap">
+        <div class="washi-tape"></div>
+        <div class="polaroid">
+          <div class="polaroid-frame" id="photoFrame">
+            <img id="jaismeenPhoto" alt="Jaismeen" class="polaroid-img hidden" />
+            <div id="photoFallback" class="photo-fallback">
+              <svg viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="fallback-svg">
+                <rect width="140" height="120" rx="12" fill="#FFE6F0" />
+                <circle cx="70" cy="50" r="24" fill="#FFB3CE" />
+                <path d="M36 105 C36 82, 104 82, 104 105" fill="#FF8DB7" />
+                <path d="M98 25 C101 20, 109 20, 111 25 C113 20, 121 20, 124 25 C127 32, 111 42, 111 42 C111 42, 95 32, 98 25 Z" fill="#FF5E99" />
+              </svg>
+              <p>Jassu's Photo Goes Here 🌸</p>
+              <small>Drop <code>photo.jpg</code> in <code>assets/</code></small>
+            </div>
+          </div>
+          <p class="polaroid-caption">Take care, Jassu ✨</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Huggable Teddy + Virtual Heating Pad -->
+    <section class="section-card teddy-section" aria-labelledby="teddyTitle">
+      <div class="section-head">
+        <div>
+          <span class="mini-label">Comfort Item #1</span>
+          <h2 id="teddyTitle">Teddy &amp; Warmth Pad</h2>
+        </div>
+        <div class="hug-counter-badge">
+          Hugs: <strong id="hugCount">0</strong> 🫂
+        </div>
+      </div>
+
+      <div class="teddy-stage">
+        <button id="teddyBtn" class="teddy-btn" type="button" aria-label="Hug the teddy bear">
+          <div id="warmthGlow" class="warmth-glow" aria-hidden="true"></div>
+          <svg id="teddySvg" class="teddy-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ears -->
+            <circle cx="64" cy="58" r="28" fill="#E8B79E" stroke="#9D6854" stroke-width="4" />
+            <circle cx="64" cy="58" r="15" fill="#FFC2D6" />
+            <circle cx="176" cy="58" r="28" fill="#E8B79E" stroke="#9D6854" stroke-width="4" />
+            <circle cx="176" cy="58" r="15" fill="#FFC2D6" />
+
+            <!-- Body -->
+            <ellipse cx="120" cy="166" rx="58" ry="52" fill="#E8B79E" stroke="#9D6854" stroke-width="4" />
+            <ellipse cx="120" cy="170" rx="36" ry="34" fill="#FFE6EF" />
+
+            <!-- Arms -->
+            <ellipse cx="62" cy="156" rx="22" ry="16" transform="rotate(-24 62 156)" fill="#E8B79E" stroke="#9D6854" stroke-width="4" />
+            <ellipse cx="178" cy="156" rx="22" ry="16" transform="rotate(24 178 156)" fill="#E8B79E" stroke="#9D6854" stroke-width="4" />
+
+            <!-- Feet -->
+            <ellipse cx="80" cy="212" rx="24" ry="16" fill="#E8B79E" stroke="#9D6854" stroke-width="4" />
+            <ellipse cx="80" cy="212" rx="13" ry="8" fill="#FFC2D6" />
+            <ellipse cx="160" cy="212" rx="24" ry="16" fill="#E8B79E" stroke="#9D6854" stroke-width="4" />
+            <ellipse cx="160" cy="212" rx="13" ry="8" fill="#FFC2D6" />
+
+            <!-- Head -->
+            <ellipse cx="120" cy="96" rx="56" ry="48" fill="#F0C4AD" stroke="#9D6854" stroke-width="4" />
+            <!-- Muzzle -->
+            <ellipse cx="120" cy="110" rx="24" ry="18" fill="#FFF3F7" />
+            <!-- Cute Bowtie / Ribbon -->
+            <path d="M120 140 L102 132 L102 148 Z" fill="#FF6FA5" stroke="#C94B7C" stroke-width="2.5" />
+            <path d="M120 140 L138 132 L138 148 Z" fill="#FF6FA5" stroke="#C94B7C" stroke-width="2.5" />
+            <circle cx="120" cy="140" r="5" fill="#FF9EC4" stroke="#C94B7C" stroke-width="2" />
+
+            <!-- Eyes & Blush -->
+            <circle cx="98" cy="90" r="6" fill="#4B2E2B" />
+            <circle cx="96" cy="88" r="2" fill="#FFFFFF" />
+            <circle cx="142" cy="90" r="6" fill="#4B2E2B" />
+            <circle cx="140" cy="88" r="2" fill="#FFFFFF" />
+            <ellipse cx="82" cy="102" rx="9" ry="5" fill="#FF99BC" opacity="0.7" />
+            <ellipse cx="158" cy="102" rx="9" ry="5" fill="#FF99BC" opacity="0.7" />
+
+            <!-- Nose & Smile -->
+            <ellipse cx="120" cy="104" rx="7" ry="5" fill="#7C443B" />
+            <path d="M111 114 Q120 122 129 114" stroke="#7C443B" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Default Heart Held by Teddy -->
+            <g id="teddyHeart">
+              <path
+                d="M120 190 C120 190 96 174 96 158 C96 149 104 144 112 147 C116 149 119 152 120 155 C121 152 124 149 128 147 C136 144 144 149 144 158 C144 174 120 190 120 190 Z"
+                fill="#FF6FA5"
+                stroke="#C94B7C"
+                stroke-width="3"
+              />
+            </g>
+
+            <!-- Virtual Hot Water Bottle (visible when heating pad mode is ON) -->
+            <g id="heatingPadGroup" class="hidden-svg-group">
+              <rect x="94" y="146" width="52" height="56" rx="18" fill="#FF79AB" stroke="#C94B7C" stroke-width="3" />
+              <rect x="110" y="136" width="20" height="12" rx="4" fill="#FFB3CE" stroke="#C94B7C" stroke-width="2.5" />
+              <path d="M104 136 L136 136" stroke="#C94B7C" stroke-width="3" stroke-linecap="round" />
+              <path d="M110 174 Q120 166 130 174" stroke="#FFF0F5" stroke-width="3" stroke-linecap="round" />
+              <circle cx="112" cy="164" r="2.5" fill="#FFF0F5" />
+              <circle cx="128" cy="164" r="2.5" fill="#FFF0F5" />
+            </g>
+          </svg>
+          <span class="tap-hint">Tap teddy for a hug</span>
+        </button>
+
+        <div class="teddy-controls">
+          <div id="teddyQuote" class="comfort-bubble">
+            "Jab bhi thoda low lage, isko tap kar lena, Jassu."
+          </div>
+          <div class="control-row">
+            <button id="hugActionBtn" class="btn-pink" type="button">Send a Hug 🧸</button>
+            <button id="heatingPadBtn" class="btn-soft" type="button" aria-pressed="false">
+              🔥 Turn On Heating Pad
+            </button>
+          </div>
+          <p id="heatStatus" class="heat-status">Heating pad abhi off hai — cramp warmth ke liye on kar sakti ho.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Box of Chocolates -->
+    <section class="section-card" aria-labelledby="chocoTitle">
+      <div class="section-head">
+        <div>
+          <span class="mini-label">Comfort Item #2</span>
+          <h2 id="chocoTitle">Jassu’s Chocolate Box</h2>
+        </div>
+        <button id="refillChocoBtn" class="btn-soft-sm" type="button">Refill Box 🍫</button>
+      </div>
+      <p class="section-desc">
+        Mood thoda off ho toh chocolate toh banti hai. Kisi bhi piece pe tap karo aur ek chhota note padho.
+      </p>
+
+      <div id="chocoGrid" class="choco-grid"></div>
+
+      <div id="chocoNoteCard" class="note-toast" aria-live="polite">
+        <span class="note-badge">🍫 Pick one</span>
+        <p id="chocoNoteText">Koi bhi ek utha lo, Jassu — bina kisi guilt ke.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Fresh Pink Bouquets -->
+    <section class="section-card" aria-labelledby="flowerTitle">
+      <div class="section-head">
+        <div>
+          <span class="mini-label">Comfort Item #3</span>
+          <h2 id="flowerTitle">Fresh Pink Bouquets</h2>
+        </div>
+        <button id="sprinklePetalsBtn" class="btn-soft-sm" type="button">Sprinkle Petals 🌸</button>
+      </div>
+      <p class="section-desc">
+        Kisi bhi bouquet pe tap karo, screen pe petals aayenge aur ek chhoti si wish khulegi.
+      </p>
+
+      <div id="bouquetGrid" class="bouquet-grid"></div>
+
+      <div id="flowerWishCard" class="note-toast" aria-live="polite">
+        <span class="note-badge">🌷 Bouquet Wish</span>
+        <p id="flowerWishText">Koi bhi bouquet select karo, Jassu!</p>
+      </div>
+    </section>
+
+    <!-- Section 4: Period Care & Mood Relief Corner -->
+    <section class="section-card" aria-labelledby="careTitle">
+      <div class="section-head">
+        <div>
+          <span class="mini-label">Extra Care Corner</span>
+          <h2 id="careTitle">Cramp Relief &amp; Mood Rescue</h2>
+        </div>
+      </div>
+
+      <!-- Mood Selector -->
+      <div class="care-block">
+        <h3>Abhi kaisa feel ho raha hai?</h3>
+        <div class="mood-buttons" id="moodButtons">
+          <button type="button" class="mood-btn" data-mood="cramps">😣 Cramps ho rahe hain</button>
+          <button type="button" class="mood-btn" data-mood="cravings">🍫 Meetha khane ka mann</button>
+          <button type="button" class="mood-btn" data-mood="tired">😴 Thakan / low energy</button>
+          <button type="button" class="mood-btn" data-mood="laugh">😂 Thoda hasna hai</button>
+        </div>
+        <div id="moodResponse" class="mood-response">
+          Upar se ek option select karo, dekhte hain kya help kar sakte hain, Jassu.
+        </div>
+      </div>
+
+      <div class="care-two-col">
+        <!-- 4-7-8 Calm Breathing Circle -->
+        <div class="care-subcard">
+          <h3>🫧 Calm Breathing Bubble</h3>
+          <p class="subcard-desc">Is circle ke saath dheere-dheere saans lo, body relax hogi.</p>
+          <div class="breath-area">
+            <div id="breathCircle" class="breath-circle">
+              <span id="breathLabel">Ready</span>
+            </div>
+          </div>
+          <button id="breathToggleBtn" class="btn-pink" type="button">Start Breathing</button>
+        </div>
+
+        <!-- Poppable Heart Bubble Wrap -->
+        <div class="care-subcard">
+          <div class="subcard-top">
+            <h3>💗 Stress-Pop Bubble Wrap</h3>
+            <button id="resetBubblesBtn" class="btn-soft-xs" type="button">Reset</button>
+          </div>
+          <p class="subcard-desc">Thoda irritation ho raha ho toh inko pop kar do.</p>
+          <div id="bubbleGrid" class="bubble-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Real-Life Care Coupons -->
+    <section class="section-card" aria-labelledby="couponTitle">
+      <div class="section-head">
+        <div>
+          <span class="mini-label">Redeemable IRL</span>
+          <h2 id="couponTitle">Small Friend Coupons</h2>
+        </div>
+      </div>
+      <p class="section-desc">
+        Jo chahiye uspe <strong>Claim</strong> dabao, screenshot lo aur Suraj ko bhej dena — koi expiry date nahi hai.
+      </p>
+
+      <div id="couponGrid" class="coupon-grid"></div>
+    </section>
+
+    <!-- Section 6: Sealed Envelope Letter -->
+    <section class="section-card letter-section" aria-labelledby="letterTitle">
+      <div class="section-head">
+        <div>
+          <span class="mini-label">One Last Thing</span>
+          <h2 id="letterTitle">A Small Note for Jaismeen</h2>
+        </div>
+      </div>
+
+      <div id="envelopeBox" class="envelope-box">
+        <button id="openLetterBtn" class="envelope-btn" type="button">
+          <svg class="envelope-svg" viewBox="0 0 260 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="20" width="232" height="136" rx="16" fill="#FFD9E6" stroke="#DF6C98" stroke-width="4" />
+            <path d="M18 26 L130 102 L242 26" stroke="#DF6C98" stroke-width="4" fill="#FFEAF2" stroke-linejoin="round" />
+            <path d="M18 150 L96 86 M242 150 L164 86" stroke="#DF6C98" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="130" cy="96" r="18" fill="#FF5E99" stroke="#C94B7C" stroke-width="3" />
+            <path d="M130 104 C130 104 120 97 120 91 C120 88 123 86 126 87 C128 88 129 89 130 91 C131 89 132 88 134 87 C137 86 140 88 140 91 C140 97 130 104 130 104 Z" fill="#FFF0F5" />
+          </svg>
+          <span class="envelope-cta">Tap Wax Seal to Read 💌</span>
+        </button>
+
+        <article id="letterPaper" class="letter-paper hidden">
+          <p class="letter-salutation">Hey Jassu,</p>
+          <p>
+            Pata hai periods ke time sab kuch thoda zyada heavy aur exhausting lagta hai. Isliye bas ye ek
+            chhota sa page bana diya taaki aaj tum thoda light feel karo—bina kisi pressure ke bas rest karo,
+            paani peete rehna aur jo mann kare wo khao.
+          </p>
+          <p>
+            Hum log zyada baat karein ya na karein, par agar kabhi mood off ho, koi kaam ho, ya bas timepass
+            karne ka mann ho toh ek text kar dena. Take good care of yourself, Jaismeen.
+          </p>
+          <p class="letter-sign">
+            Take care,<br />
+            <span>Suraj ✨</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Made with care for <strong>Jaismeen (Jassu)</strong> by <strong>Suraj</strong> 🎀
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
