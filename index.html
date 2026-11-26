@@ -28,11 +28,17 @@
   <!-- Step 0: Ribbon Gift Unwrap Screen -->
   <section id="unwrapScreen" class="unwrap-screen" aria-label="Unwrap your care box">
     <div class="unwrap-card">
-      <div class="pill-tag">Chhoti si Care Box • From Suraj 🎀</div>
+      <div class="pill-tag">A Little Care Box • From Suraj 🎀</div>
       <h1 class="unwrap-title">For Jaismeen <span>(aka Jassu)</span></h1>
       <p class="unwrap-sub">
-        Periods ke din thode heavy lagte hain, toh ek chhota sa pink care box — chocolates, flowers aur zero stress aaj ke liye.
+        Periods can make the whole day feel heavy, so here’s a small care box with snacks, flowers, and zero stress for today.
       </p>
+      <div class="unwrap-preview-pills">
+        <span>🧸 Warmth</span>
+        <span>🍫 Chocolates</span>
+        <span>🌸 Bouquet</span>
+        <span>💧 Care Tips</span>
+      </div>
 
       <button id="unwrapBtn" class="gift-box-btn" type="button" aria-label="Tap to unwrap your care box">
         <svg class="gift-svg" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,7 +63,7 @@
         <span class="unwrap-cta">Tap to Unwrap ✨</span>
       </button>
 
-      <p class="audio-hint">Thoda volume badha lena, soft music chalega 🎶</p>
+      <p class="audio-hint">Turn your volume up a bit for soft background music 🎶</p>
     </div>
   </section>
 
@@ -66,16 +72,16 @@
     <!-- Hero + Polaroid Photo -->
     <header class="hero section-card">
       <div class="hero-text">
-        <span class="pill-tag">Period Comfort Kit • For Jaismeen 🌷</span>
-        <h1>Hey Jassu, aaj bilkul aaram se rehna.</h1>
+        <span class="pill-tag">Period Comfort Kit • For Jassu 🌷</span>
+        <h1>Hey Jaismeen, take it super slow today.</h1>
         <p class="lead">
-          Aaj koi kaam ya tension lene ki zaroorat nahi hai. Bas blanket mein ghus jao, apna comfort food khao,
-          aur zyada load mat lo. Ye chhoti si site bas tumhara mood thoda light karne ke liye hai.
+          No pressure to be productive or reply fast today. Grab a blanket, eat whatever sounds good,
+          and just rest—aaram se. I put this little page together just to make your day a tiny bit lighter.
         </p>
         <div class="hero-badges">
-          <span>🧸 Virtual Hugs</span>
-          <span>🍫 Zero-Calorie Chocolates</span>
-          <span>🌸 Pink Flowers</span>
+          <span>🧸 Cozy Hugs</span>
+          <span>🍫 Zero-Calorie Truffles</span>
+          <span>🌸 Pink Blooms</span>
         </div>
       </div>
 
@@ -183,7 +189,7 @@
 
         <div class="teddy-controls">
           <div id="teddyQuote" class="comfort-bubble">
-            "Jab bhi thoda low lage, isko tap kar lena, Jassu."
+            "Tap anytime you need a small comfort break, Jassu."
           </div>
           <div class="control-row">
             <button id="hugActionBtn" class="btn-pink" type="button">Send a Hug 🧸</button>
@@ -191,7 +197,7 @@
               🔥 Turn On Heating Pad
             </button>
           </div>
-          <p id="heatStatus" class="heat-status">Heating pad abhi off hai — cramp warmth ke liye on kar sakti ho.</p>
+          <p id="heatStatus" class="heat-status">Heating pad is off — switch it on for a little extra cramp warmth.</p>
         </div>
       </div>
     </section>
@@ -201,19 +207,19 @@
       <div class="section-head">
         <div>
           <span class="mini-label">Comfort Item #2</span>
-          <h2 id="chocoTitle">Jassu’s Chocolate Box</h2>
+          <h2 id="chocoTitle">Jassu’s Emergency Chocolate Box</h2>
         </div>
         <button id="refillChocoBtn" class="btn-soft-sm" type="button">Refill Box 🍫</button>
       </div>
       <p class="section-desc">
-        Mood thoda off ho toh chocolate toh banti hai. Kisi bhi piece pe tap karo aur ek chhota note padho.
+        Bad mood or sweet cravings? Tap any piece to take a bite and read a quick note.
       </p>
 
       <div id="chocoGrid" class="choco-grid"></div>
 
       <div id="chocoNoteCard" class="note-toast" aria-live="polite">
         <span class="note-badge">🍫 Pick one</span>
-        <p id="chocoNoteText">Koi bhi ek utha lo, Jassu — bina kisi guilt ke.</p>
+        <p id="chocoNoteText">Go ahead, Jassu — zero calories and zero guilt today.</p>
       </div>
     </section>
 
@@ -222,19 +228,19 @@
       <div class="section-head">
         <div>
           <span class="mini-label">Comfort Item #3</span>
-          <h2 id="flowerTitle">Fresh Pink Bouquet</h2>
+          <h2 id="flowerTitle">A Fresh Pink Bouquet</h2>
         </div>
         <button id="sprinklePetalsBtn" class="btn-soft-sm" type="button">Sprinkle Petals 🌸</button>
       </div>
       <p class="section-desc">
-        Bouquet pe tap karo, screen pe petals aayenge aur ek chhoti si wish khulegi.
+        Tap the bouquet to drop petals across the screen and cycle through 4 comfort wishes.
       </p>
 
       <div id="bouquetGrid" class="bouquet-grid"></div>
 
       <div id="flowerWishCard" class="note-toast" aria-live="polite">
         <span class="note-badge">🌷 Bouquet Wish</span>
-        <p id="flowerWishText">Bouquet pe tap karo, Jassu!</p>
+        <p id="flowerWishText">Tap the bouquet above for a wish, Jassu!</p>
       </div>
     </section>
 
@@ -249,23 +255,31 @@
 
       <!-- Mood Selector -->
       <div class="care-block">
-        <h3>Abhi kaisa feel ho raha hai?</h3>
+        <h3>How are you feeling right now?</h3>
         <div class="mood-buttons" id="moodButtons">
-          <button type="button" class="mood-btn" data-mood="cramps">😣 Cramps ho rahe hain</button>
-          <button type="button" class="mood-btn" data-mood="cravings">🍫 Meetha khane ka mann</button>
-          <button type="button" class="mood-btn" data-mood="tired">😴 Thakan / low energy</button>
-          <button type="button" class="mood-btn" data-mood="laugh">😂 Thoda hasna hai</button>
+          <button type="button" class="mood-btn" data-mood="cramps">😣 Cramps hurt</button>
+          <button type="button" class="mood-btn" data-mood="cravings">🍫 Craving sweets</button>
+          <button type="button" class="mood-btn" data-mood="tired">😴 Tired / low energy</button>
+          <button type="button" class="mood-btn" data-mood="laugh">😂 Need a distraction</button>
         </div>
         <div id="moodResponse" class="mood-response">
-          Upar se ek option select karo, dekhte hain kya help kar sakte hain, Jassu.
+          Pick how you're feeling above—got a quick tip or laugh ready for you, Jassu.
         </div>
+      </div>
+
+      <!-- Water & Warm Chai Tracker -->
+      <div class="hydration-card">
+        <h3>💧 Water &amp; Warm Chai Check</h3>
+        <p class="subcard-desc">Staying hydrated genuinely helps ease cramps. Tap a cup whenever you take a few sips:</p>
+        <div id="hydrationRow" class="hydration-row"></div>
+        <p id="hydrationNote" class="hydration-note">0/4 cups done — even a few warm sips count!</p>
       </div>
 
       <div class="care-two-col">
         <!-- 4-7-8 Calm Breathing Circle -->
         <div class="care-subcard">
           <h3>🫧 Calm Breathing Bubble</h3>
-          <p class="subcard-desc">Is circle ke saath dheere-dheere saans lo, body relax hogi.</p>
+          <p class="subcard-desc">Follow the circle slowly to ease cramps and tension.</p>
           <div class="breath-area">
             <div id="breathCircle" class="breath-circle">
               <span id="breathLabel">Ready</span>
@@ -280,7 +294,7 @@
             <h3>💗 Stress-Pop Bubble Wrap</h3>
             <button id="resetBubblesBtn" class="btn-soft-xs" type="button">Reset</button>
           </div>
-          <p class="subcard-desc">Thoda irritation ho raha ho toh inko pop kar do.</p>
+          <p class="subcard-desc">Annoyed or restless? Pop these hearts instead.</p>
           <div id="bubbleGrid" class="bubble-grid"></div>
         </div>
       </div>
@@ -295,7 +309,7 @@
         </div>
       </div>
       <p class="section-desc">
-        Jo chahiye uspe <strong>Claim</strong> dabao, screenshot lo aur Suraj ko bhej dena — koi expiry date nahi hai.
+        Tap <strong>Claim</strong> on any ticket, take a screenshot, and send it to Suraj whenever — no expiry date.
       </p>
 
       <div id="couponGrid" class="coupon-grid"></div>
@@ -306,7 +320,7 @@
       <div class="section-head">
         <div>
           <span class="mini-label">One Last Thing</span>
-          <h2 id="letterTitle">A Small Note for Jaismeen</h2>
+          <h2 id="letterTitle">A Quick Note for Jaismeen</h2>
         </div>
       </div>
 
@@ -325,13 +339,13 @@
         <article id="letterPaper" class="letter-paper hidden">
           <p class="letter-salutation">Hey Jassu,</p>
           <p>
-            Pata hai periods ke time sab kuch thoda zyada heavy aur exhausting lagta hai. Isliye bas ye ek
-            chhota sa page bana diya taaki aaj tum thoda light feel karo—bina kisi pressure ke bas rest karo,
-            paani peete rehna aur jo mann kare wo khao.
+            I know periods can make everything feel twice as tiring and annoying. So I just wanted to put together
+            a small, cozy corner to remind you to take it easy today—stay hydrated, use something warm if it hurts,
+            and eat whatever comfort food you’re craving.
           </p>
           <p>
-            Hum log zyada baat karein ya na karein, par agar kabhi mood off ho, koi kaam ho, ya bas timepass
-            karne ka mann ho toh ek text kar dena. Take good care of yourself, Jaismeen.
+            Even if we don’t talk every single day, if you ever feel like venting, need a distraction, or just want
+            someone to send random memes, I’m just one text away. Take care of yourself, Jaismeen.
           </p>
           <p class="letter-sign">
             Take care,<br />
@@ -342,7 +356,7 @@
     </section>
 
     <footer class="footer">
-      Made with care for <strong>Jaismeen (Jassu)</strong> by <strong>Suraj</strong> 🎀
+      Made for <strong>Jaismeen (Jassu)</strong> by <strong>Suraj</strong> 🌸
     </footer>
   </main>
 

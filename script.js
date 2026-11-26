@@ -35,6 +35,9 @@
   const moodButtons = document.getElementById('moodButtons');
   const moodResponse = document.getElementById('moodResponse');
 
+  const hydrationRow = document.getElementById('hydrationRow');
+  const hydrationNote = document.getElementById('hydrationNote');
+
   const breathCircle = document.getElementById('breathCircle');
   const breathLabel = document.getElementById('breathLabel');
   const breathToggleBtn = document.getElementById('breathToggleBtn');
@@ -246,12 +249,12 @@
   let hugs = 0;
   let heatingOn = false;
   const teddyQuotes = [
-    '"Lo ek warm sa virtual hug, Jassu. Aaj zyada thakna mat 🧸"',
-    '"Aaj ka rule simple hai: no extra kaam, sirf rest aur snacks."',
-    '"Cramps annoying hote hain yaar, par tu strong hai — nikal jayega ye din bhi."',
-    '"Thoda garm paani ya chai pee lena, sach mein farak padta hai ☕"',
-    '"Bas ek deep breath lo Jaismeen, kisi cheez ki jaldi nahi hai aaj 🌸"',
-    '"Paani piya? Ek chhota sip le lo aur shoulders relax karo 💧"',
+    '"Sending a warm virtual hug your way, Jassu. Take it easy today 🧸"',
+    '"Today’s only rule: zero extra chores, just rest and comfort snacks."',
+    '"Cramps are super annoying, yaar, but you’ll get through today just fine."',
+    '"Grab a cup of warm water or chai—it genuinely helps ease the tension ☕"',
+    '"Take a slow breath, Jaismeen. Nothing is urgent today 🌸"',
+    '"Quick hydration check! Take a small sip of water and drop your shoulders 💧"',
   ];
 
   function triggerHug(event) {
@@ -281,8 +284,8 @@
     heatingPadBtn.setAttribute('aria-pressed', String(heatingOn));
     heatingPadBtn.textContent = heatingOn ? '🔥 Heating Pad: ON' : '🔥 Turn On Heating Pad';
     heatStatus.textContent = heatingOn
-      ? 'Warmth mode on hai! Thoda aaram se baitho ya let jao, sab theek ho jayega 💗'
-      : 'Heating pad abhi off hai — cramp warmth ke liye on kar sakti ho.';
+      ? 'Warmth mode is ON! Sit back aaram se and let things settle 💗'
+      : 'Heating pad is off — switch it on for a little extra cramp warmth.';
   });
 
   // --- 6. Interactive Pink Chocolate Box ---
@@ -292,56 +295,56 @@
       base: '#ff7bab',
       drizzle: '#fff0f6',
       shape: 'round',
-      note: 'Chocolate koi sawal nahi poochti, bas mood theek kar deti hai. Enjoy Jassu 🍓',
+      note: 'Chocolate doesn’t ask annoying questions—it just helps. Enjoy, Jassu 🍓',
     },
     {
       name: 'Dark Velvet',
       base: '#5a3335',
       drizzle: '#ffb3ce',
       shape: 'square',
-      note: 'Fun fact: Dark chocolate mein magnesium hota hai, jo cramps relax karne mein help karta hai. Toh ye literally medicine hai 🍫',
+      note: 'Fun fact: Dark chocolate actually has magnesium, which helps muscles relax. Basically medicine 🍫',
     },
     {
       name: 'Caramel Heart',
       base: '#8a4f46',
       drizzle: '#ffd180',
       shape: 'heart',
-      note: 'Aaj Jaismeen ke paas full permission hai bed pe pade rehne aur snacks khane ki 👑',
+      note: 'Today Jaismeen has full permission to stay in bed and snack guilt-free 👑',
     },
     {
       name: 'Pink Rose Cream',
       base: '#ffa5c6',
       drizzle: '#ffffff',
       shape: 'round',
-      note: 'Thoda grumpy feel hona bilkul normal hai aaj, kisi baat ka stress mat lena 🌸',
+      note: 'Feeling a little low or grumpy today is completely normal—don’t stress about it 🌸',
     },
     {
       name: 'Hazelnut Crunch',
       base: '#6f3e37',
       drizzle: '#f4c095',
       shape: 'square',
-      note: 'Cramps agar insaan hote toh unko bahar nikal dete, tab tak ye chocolate hi sahi 😅',
+      note: 'If cramps were a person, we’d politely show them the door. Until then, chocolate helps 😅',
     },
     {
       name: 'Raspberry Kiss',
       base: '#d94d80',
       drizzle: '#ffe0ec',
       shape: 'heart',
-      note: 'Aaj sirf unhi logon ko reply karna jo mood kharab na karein, baaki sabko ignore maro.',
+      note: 'Today you’re officially allowed to ignore anyone who ruins your mood.',
     },
     {
       name: 'White Vanilla',
       base: '#fff1e6',
       drizzle: '#ff85b3',
       shape: 'round',
-      note: 'Periods ke time kisi bhi chocolate mein calories count nahi hoti, simple rule hai ✨',
+      note: 'Universal rule: comfort snacks on period days have zero calories ✨',
     },
     {
       name: 'Cookie Ganache',
       base: '#4b2c2e',
       drizzle: '#ffd6e6',
       shape: 'square',
-      note: 'Aaj ka din bhi smoothly nikal jayega, Jassu. Bas khud ka dhyan rakhna 💕',
+      note: 'Today will pass smoothly too, Jassu. Just take good care of yourself 💕',
     },
   ];
 
@@ -412,7 +415,7 @@
   refillChocoBtn.addEventListener('click', () => {
     eatenSet.clear();
     renderChocolates();
-    chocoNoteText.textContent = 'Nayi chocolates aa gayi hain! Phir se try kar sakti ho, Jassu 🍫✨';
+    chocoNoteText.textContent = 'Box refilled! Pick another one whenever you want, Jassu 🍫✨';
   });
 
   renderChocolates();
@@ -426,10 +429,10 @@
   ];
 
   const bouquetWishes = [
-    'Wish #1: Jaldi se cramps kam ho jayein aur aaj ka din thoda easy lage, Jassu 🌸',
-    'Wish #2: Garm chai/coffee, cozy blanket, aur bilkul zero stress aaj Jaismeen ke liye 🌹',
-    'Wish #3: Achhi neend aur jo bhi khane ka mann kare wo mil jaye aaj 🌷',
-    'Wish #4: Bas apna khayal rakhna, aur jab bhi bore ho toh text kar dena — Suraj ✨',
+    'Wish #1: Hope those cramps calm down fast and today feels much lighter, Jassu 🌸',
+    'Wish #2: Sending warm chai, a cozy blanket, and zero stress your way today, Jaismeen 🌹',
+    'Wish #3: Wishing you a solid nap and whatever comfort food you’re craving right now 🌷',
+    'Wish #4: Just take care of yourself—and feel free to text anytime if you get bored — Suraj ✨',
   ];
 
   let activeBouquetIdx = -1;
@@ -494,14 +497,52 @@
   // --- 8. Mood Selector ---
   const moodReplies = {
     cramps:
-      'Upar wala heating pad on karo, aur sach mein ek hot water bag ya garm paani ki bottle rakh lo. Thoda garm paani piyo aur neeche wala breathing circle 2 baar try karo — thoda better lagega.',
+      'Switch on the teddy heating pad above, grab a real hot water bag if you can, sip some warm water, and try 2 rounds of the breathing bubble below—it really helps.',
     cravings:
-      'Toh wait kis baat ka! Upar wala chocolate box khatam karo pehle, aur neeche Coupon #1 claim kar lena — real chocolate bhi banti hai 🍫',
+      'Finish up the chocolate box above first, then claim Coupon #1 below—real snacks or ice cream are totally valid today 🍫',
     tired:
-      'Sach bolun toh low energy aur chidchidapan aaj bilkul valid hai. Phone side mein rakho, blanket lo aur ek achhi si nap le lo, Jassu 😴',
+      'Honestly, feeling drained and irritable today is completely fair. Put your phone aside, wrap up in a blanket, and take a guilt-free nap, Jassu 😴',
     laugh:
-      'Ek bekar sa joke suno: Teddy bear ne dessert khane se mana kyun kiya? Kyunki wo pehle se stuffed tha! 🧸 ...Theek hai joke average tha, par thodi si smile toh aayi hogi 😄',
+      'Quick silly joke: Why did the teddy bear say no to dessert? Because it was already stuffed! 🧸 ...Okay, average joke, but hopefully worth a tiny smile 😄',
   };
+
+  // --- 8b. Water & Warm Chai Tracker ---
+  const hydrationCups = ['Cup 1', 'Cup 2', 'Cup 3', 'Warm Chai'];
+  const hydratedSet = new Set();
+
+  function renderHydration() {
+    if (!hydrationRow) return;
+    hydrationRow.innerHTML = '';
+    hydrationCups.forEach((label, idx) => {
+      const filled = hydratedSet.has(idx);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `cup-btn${filled ? ' filled' : ''}`;
+      btn.innerHTML = `<span>${filled ? '✅' : idx === 3 ? '☕' : '💧'}</span><span>${label}</span>`;
+      btn.addEventListener('click', (e) => {
+        if (hydratedSet.has(idx)) {
+          hydratedSet.delete(idx);
+        } else {
+          hydratedSet.add(idx);
+          playPopSound();
+          spawnHeartBurst(e.clientX, e.clientY, 3);
+        }
+        renderHydration();
+      });
+      hydrationRow.appendChild(btn);
+    });
+
+    const count = hydratedSet.size;
+    if (count === 0) {
+      hydrationNote.textContent = '0/4 cups done — even a few warm sips count!';
+    } else if (count < 4) {
+      hydrationNote.textContent = `${count}/4 cups done — nice job, keep going aaram se ✨`;
+    } else {
+      hydrationNote.textContent = '4/4 done! Hydration game on point today, Jassu 🌟';
+    }
+  }
+
+  renderHydration();
 
   moodButtons.addEventListener('click', (e) => {
     const btn = e.target.closest('.mood-btn');
@@ -589,25 +630,25 @@
     {
       icon: '🍫',
       title: 'Chocolate / Snack Treat',
-      desc: 'Apni pasand ki chocolate ya ice cream ke liye valid — bina kisi formality ke.',
+      desc: 'Good for your favorite chocolates or ice cream — no formality needed.',
       code: 'JASSU-SNACK-01',
     },
     {
       icon: '💬',
       title: 'No-Judgment Rant Pass',
-      desc: 'Kisi baat pe gussa ya irritation ho toh text kar dena, main bas sununga.',
+      desc: 'Feeling annoyed at everything? Drop a text anytime and I’ll just listen.',
       code: 'RANT-PASS-02',
     },
     {
       icon: '😂',
       title: 'Distraction / Meme Drop',
-      desc: 'Bore ho rahi ho ya dard se dhyaan hatana ho, toh funny reels ya random baatein ready hain.',
+      desc: 'Bored or trying to ignore cramps? Funny reels and random chats ready anytime.',
       code: 'CHILL-VIBE-03',
     },
     {
       icon: '😴',
       title: 'Zero-Reply Peace Pass',
-      desc: 'Messages seen chhod ke aaram se so sakti ho, koi bura nahi manega.',
+      desc: 'Leave messages on read and go sleep—nobody’s going to mind today.',
       code: 'REST-MODE-04',
     },
   ];
